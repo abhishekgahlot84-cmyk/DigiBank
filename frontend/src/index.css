@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --db-bg: light-dark(#F5F5F7, #0B0D12);
+  --db-surface: light-dark(#FFFFFF, #141821);
+  --db-surface-subtle: light-dark(#F9FAFB, #1B202C);
+  --db-border: light-dark(#E5E5EA, #262C3A);
+  --db-ink: light-dark(#1D1D1F, #F5F5F7);
+  --db-muted: light-dark(#6E6E73, #98A0B3);
+  --db-accent: #0071E3;
+  accent-color: #0071E3;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--db-bg);
+  color: var(--db-ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Native <dialog> modal scroll containment per modern web guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 2px solid #0071E3;
+  outline-offset: 2px;
+}
+
+/* Responsive table wrapper */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
